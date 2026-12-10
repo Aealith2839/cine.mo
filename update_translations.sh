@@ -1,6 +1,6 @@
 #!/bin/bash
-OUTPUT="po/io.github.diegopvlk.Cine.pot"
-PACKAGE_NAME="io.github.diegopvlk.Cine"
+OUTPUT="po/local.ericb.CineMo.pot"
+PACKAGE_NAME="local.ericb.CineMo"
 ENCODING="UTF-8"
 LANGUAGE_BLP="--language=JavaScript"
 LINGUAS_FILE="po/LINGUAS"

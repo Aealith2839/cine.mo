@@ -100,7 +100,6 @@ cine-list-view,
 
 .start-page {
   color: var(--cine-grey);
-  background: linear-gradient(180deg, transparent 0%, #0c0c0e 100%);
 }
 .start-page button {
   background: rgba(255, 255, 255, 0.15);
@@ -110,6 +109,36 @@ cine-list-view,
 }
 .start-page button.watch-history {
   min-width: 44px;
+}
+.start-page button.suggested-action {
+  background: var(--accent-bg-color);
+  color: var(--accent-fg-color);
+}
+.start-page button.suggested-action:hover {
+  background: color-mix(in srgb, var(--accent-bg-color) 90%, white);
+}
+
+/* cine.mo: GNOME dark grey, forced for the welcome and About windows */
+window.cine-start,
+window.cine-about {
+  --window-bg-color: #222226;
+  background-color: #222226;
+}
+window.cine-start .header-and-controls,
+window.cine-start .header-bar {
+  background: none;
+}
+
+.cine-about .app-name {
+  font-size: 1.75em;
+  font-weight: 800;
+}
+.cine-about .version-pill {
+  padding: 5px 18px;
+  border-radius: 99px;
+  font-weight: bold;
+  color: oklab(from @accent_bg_color var(--standalone-color-oklab));
+  background-color: rgb(from @accent_bg_color r g b / 0.15);
 }
 
 #history preferencesgroup > box {

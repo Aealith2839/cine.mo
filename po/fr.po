@@ -855,8 +855,8 @@ msgid "Keyboard Shortcuts"
 msgstr "Raccourcis clavier"
 
 #: src/window.blp:133
-msgid "About Cine"
-msgstr "À propos de Cine"
+msgid "About cine.mo"
+msgstr "À propos de cine.mo"
 
 #: src/window.blp:137
 msgid "Clear Session and Stop"
@@ -944,3 +944,21 @@ msgstr "Ouvrir…"
 
 #~ msgid "File Loop"
 #~ msgstr "Boucle de fichiers"
+
+msgid "Details"
+msgstr "Détails"
+
+msgid "Report an Issue"
+msgstr "Signaler un problème"
+
+msgid "Video Size 1:1"
+msgstr "Taille de la vidéo 1:1"
+
+msgid "Video Size 1:2"
+msgstr "Taille de la vidéo 1:2"
+
+msgid "limited by screen size"
+msgstr "limité par l’écran"
+
+msgid "Repository not published yet"
+msgstr "Dépôt pas encore publié"

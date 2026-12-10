@@ -37,6 +37,7 @@ gi.require_version("Pango", "1.0")
 
 from gi.repository import Adw, Gio, GLib, Gtk
 
+from .about import AboutWindow
 from .mpris import MPRIS
 from .preferences import Preferences, settings
 from .save_session import is_same_playlist
@@ -47,7 +48,7 @@ logger = logging.getLogger(__name__)
 os.environ["GSK_RENDERER"] = "gl"
 
 # Set the icon shown in gnome sound settings
-os.environ["PIPEWIRE_PROPS"] = '{application.icon-name="io.github.diegopvlk.Cine"}'
+os.environ["PIPEWIRE_PROPS"] = '{application.icon-name="local.ericb.CineMo"}'
 
 
 class CineApplication(Adw.Application):
@@ -55,7 +56,7 @@ class CineApplication(Adw.Application):
 
     def __init__(self):
         super().__init__(
-            application_id="io.github.diegopvlk.Cine",
+            application_id="local.ericb.CineMo",
             flags=Gio.ApplicationFlags.HANDLES_OPEN,
             resource_base_path="/io/github/diegopvlk/Cine",
         )
@@ -96,7 +97,7 @@ class CineApplication(Adw.Application):
             return
 
         win.realize()
-        win.set_win_size_and_present()
+        win.present_start_window()
 
     def do_open(self, files, n_files, hint):
         self.can_restore_session = False
@@ -158,56 +159,7 @@ class CineApplication(Adw.Application):
     def _on_about_action(self, *args):
         """Callback for the app.about action."""
         APP_VERSION = sys.modules["__main__"].VERSION
-        about = Adw.AboutDialog(
-            application_name=_("Cine"),
-            application_icon="io.github.diegopvlk.Cine",
-            developer_name="Diego Povliuk",
-            version=APP_VERSION,
-            copyright="© 2026 Diego Povliuk",
-            issue_url="https://github.com/diegopvlk/Cine/issues",
-            license_type=Gtk.License.GPL_3_0,
-        )
-        try:
-            # Translators: Replace "translator-credits" with your name/username, and optionally an email or URL.
-            about.set_translator_credits(_("translator-credits"))
-        except NameError:
-            pass
-
-        about.add_acknowledgement_section(
-            None,
-            [
-                "MPV https://mpv.io/",
-                "python-mpv https://pypi.org/project/python-mpv/",
-                "Celluloid https://celluloid-player.github.io/",
-                "Showtime https://apps.gnome.org/Showtime/",
-                "Workbench https://apps.gnome.org/Workbench/",
-            ],
-        )
-
-        about.add_link(
-            "Sponsor on GitHub",
-            "https://github.com/sponsors/diegopvlk",
-        )
-
-        about.add_link(
-            "Donate (PayPal)",
-            "https://www.paypal.com/donate?hosted_button_id=DVL7H35GA66X6",
-        )
-
-        about.add_link(
-            "Doar (Pix): diego.pvlk@gmail.com",
-            "diego.pvlk@gmail.com",
-        )
-
-        about.add_other_app(
-            "io.github.diegopvlk.Dosage", "Dosage", "Keep track of your treatments"
-        )
-
-        about.add_other_app(
-            "io.github.diegopvlk.Tomatillo", "Tomatillo", "Focus better, work smarter"
-        )
-
-        about.present(self.props.active_window)
+        AboutWindow(self.props.active_window, APP_VERSION).present()
 
     def _create_action(self, name, callback, shortcuts=None):
         """Add an application action."""

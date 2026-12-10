@@ -67,6 +67,9 @@ logger = logging.getLogger(__name__)
 
 gtk_setts: Gtk.Settings | None = Gtk.Settings.get_default()
 
+# Size of the welcome window shown when launched without a file
+START_WIDTH, START_HEIGHT = 370, 610
+
 
 @Gtk.Template(resource_path="/io/github/diegopvlk/Cine/window.ui")
 class CineWindow(Adw.ApplicationWindow):
@@ -188,6 +191,8 @@ class CineWindow(Adw.ApplicationWindow):
             self.mpv.command("change-list", "watch-later-options", "remove", opt)
 
         self._presented: bool = False
+        self._at_start_size: bool = False
+        self.add_css_class("cine-start")
         self._visible_dialog: Adw.Dialog | None = None
         self.playlist_ls: Gio.ListStore = Gio.ListStore.new(PlaylistItemObj)
         self._playlist_prev_pos: int
@@ -236,7 +241,8 @@ class CineWindow(Adw.ApplicationWindow):
 
         self._video_area = VideoGLArea(self.mpv)
         self.offload = Gtk.GraphicsOffload(child=self._video_area)
-        self.offload.set_black_background(True)
+        # black only while playing, so the welcome page keeps its grey
+        self.offload.set_black_background(False)
         self.video_overlay.set_child(self.offload)
 
         self.connect("realize", self._set_video_area_ctx)
@@ -313,6 +319,19 @@ class CineWindow(Adw.ApplicationWindow):
         self._create_action("custom-shortcuts", self._present_shortcuts)
         self.app.set_accels_for_action("win.custom-shortcuts", ["<primary>question"])
         self.app.set_accels_for_action("app.shortcuts", [])
+
+        # Window size 1:1 and 1:2 of the video. "ampersand" and "eacute" are the
+        # unshifted 1 and 2 keys of AZERTY keyboards.
+        self._create_action("video-size-full", lambda *a: self._resize_to_video(1))
+        self._create_action("video-size-half", lambda *a: self._resize_to_video(2))
+        self.app.set_accels_for_action(
+            "win.video-size-full",
+            ["<primary>1", "<primary>KP_1", "<primary>ampersand"],
+        )
+        self.app.set_accels_for_action(
+            "win.video-size-half",
+            ["<primary>2", "<primary>KP_2", "<primary>eacute"],
+        )
 
         self._create_action("play-pause", self._cycle_pause)
         self._create_action("previous", self.on_previous_clicked)
@@ -560,6 +579,56 @@ class CineWindow(Adw.ApplicationWindow):
         self._resize_bounds = (prev_w, prev_h, new_w, new_h)
         self._resize_anim.reset()
         self._resize_anim.play()
+
+    def _resize_to_video(self, divisor: int):
+        """Size the window to the video: one video pixel per screen pixel
+        (divisor 1) or half of that (divisor 2), limited to the screen."""
+        try:
+            if self.mpv.idle_active:
+                return
+
+            width = cast(int, self.mpv.dwidth)
+            height = cast(int, self.mpv.dheight)
+            if not width or not height:
+                return
+
+            rotate = (cast(dict, self._vparams) or {}).get("rotate", 0)
+            if rotate % 360 in (90, 270):
+                width, height = height, width
+
+            if not (surface := self.get_surface()):
+                return
+
+            # GTK sizes are logical pixels: undo the screen scaling
+            scale = surface.get_scale() * divisor
+            new_w, new_h = width / scale, height / scale
+            label = f"1:{divisor}"
+
+            if monitor := self.props.display.get_monitor_at_surface(surface):
+                area = monitor.props.geometry
+                # keep room for the GNOME top bar
+                fit = min(area.width / new_w, (area.height - 48) / new_h)
+                if fit < 1:
+                    new_w, new_h = new_w * fit, new_h * fit
+                    label += " (" + _("limited by screen size") + ")"
+
+            new_w, new_h = round(new_w), round(new_h)
+            self._at_start_size = False
+
+            if self.props.fullscreened or self.props.maximized:
+                self._resize_anim.reset()
+                self.set_default_size(new_w, new_h)
+                self.mpv.fullscreen = False
+                self.unfullscreen()
+                self.unmaximize()
+            else:
+                self._animate_resize(
+                    self.get_width(), self.get_height(), new_w, new_h
+                )
+
+            self.mpv.show_text(label)
+        except ShutdownError:
+            pass
 
     def _set_fs_state(self, _window, _gparam):
         is_fullscreen = self.props.fullscreened
@@ -1385,8 +1454,6 @@ class CineWindow(Adw.ApplicationWindow):
 
             self._actions["previous"].props.enabled = self.can_go_prev
             self._actions["next"].props.enabled = self.can_go_next
-
-            self.shuffle_toggle_btn.props.visible = has_multiple
         except ShutdownError:
             pass
 
@@ -1805,6 +1872,14 @@ class CineWindow(Adw.ApplicationWindow):
         if force_dismiss:
             timeout_add_seconds_once(2, toast.dismiss)
 
+    def present_start_window(self):
+        if self._presented:
+            return
+        self._at_start_size = True
+        self.set_default_size(START_WIDTH, START_HEIGHT)
+        self.present()
+        self._presented = True
+
     def set_win_size_and_present(self, width=1920, height=1080, present=True):
         scale_tiers = (
             (144, 1.6666),
@@ -1830,6 +1905,7 @@ class CineWindow(Adw.ApplicationWindow):
             self._presented = True
             return
 
+        self._at_start_size = False
         prev_w = self.get_width()
         prev_h = self.get_height()
 
@@ -1973,7 +2049,7 @@ class CineWindow(Adw.ApplicationWindow):
                 idle_add_once(self.set_win_size_and_present, vid_w, vid_h)
                 return
 
-            if settings.get_boolean("auto-window-resize"):
+            if self._at_start_size or settings.get_boolean("auto-window-resize"):
                 vid_w, vid_h = _get_vid_w_h(rotate_val)
                 idle_add_once(self.set_win_size_and_present, vid_w, vid_h, False)
 
@@ -2214,6 +2290,12 @@ class CineWindow(Adw.ApplicationWindow):
         def sync_idle_active(is_idle):
             self._actions["open-sub-menu"].set_enabled(not is_idle)
             self._actions["open-audio-menu"].set_enabled(not is_idle)
+
+            if is_idle:
+                self.add_css_class("cine-start")
+            else:
+                self.remove_css_class("cine-start")
+            self.offload.set_black_background(not is_idle)
 
             self.title_widget.set_visible(not is_idle)
             self.start_page.set_visible(is_idle)

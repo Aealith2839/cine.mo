@@ -7,4 +7,6 @@ repo
 .git
 .vscode
 /src/__pycache__
-io.github.diegopvlk.Cine.flatpak
+io.github.diegopvlk.Cine.flatpakbuild-aux/flatpak/_build/
+.flatpak-builder/
+__pycache__/

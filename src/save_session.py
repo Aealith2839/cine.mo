@@ -63,7 +63,7 @@ def restore_last_playlist(window):
 
         if not os.path.exists(FILE) or os.path.getsize(FILE) == 0:
             window.realize()
-            window.set_win_size_and_present()
+            window.present_start_window()
             return
 
         window.realize()

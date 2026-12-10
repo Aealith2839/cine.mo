@@ -44,6 +44,7 @@ cine_sources = [
   'shaders/flip-h.glsl',
   'shaders/flip-v.glsl',
   '__init__.py',
+  'about.py',
   'history.py',
   'main.py',
   'mpv_gl_area.py',

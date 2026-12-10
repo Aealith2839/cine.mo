@@ -13,7 +13,6 @@ template $CineWindow: Adw.ApplicationWindow {
     condition ("max-width: 566sp")
 
     setters {
-      controls_separator.visible: false;
       controls_wrap_box.child-spacing: 2;
     }
   }
@@ -130,7 +129,7 @@ template $CineWindow: Adw.ApplicationWindow {
                     item (_("New Window"), "app.new-window")
                     item (_("Preferences"), "app.preferences")
                     item (_("Keyboard Shortcuts"), "win.custom-shortcuts")
-                    item (_("About Cine"), "app.about")
+                    item (_("About cine.mo"), "app.about")
                   }
 
                   section {
@@ -207,6 +206,7 @@ template $CineWindow: Adw.ApplicationWindow {
                 }
 
                 MenuButton volume_menu_btn {
+                  visible: false;
                   halign: center;
                   icon-name: "cine-volume-max-symbolic";
                   direction: up;
@@ -247,36 +247,6 @@ template $CineWindow: Adw.ApplicationWindow {
                   };
                 }
 
-                MenuButton subtitles_menu_btn {
-                  styles [
-                    "circular",
-                    "flat",
-                    "first-label-bold",
-                  ]
-
-                  direction: up;
-                  halign: center;
-                  icon-name: "cine-subtitles-symbolic";
-                  tooltip-text: _("Subtitles");
-
-                  menu-model: menu subtitles_menu {};
-                }
-
-                MenuButton audio_tracks_menu_btn {
-                  styles [
-                    "circular",
-                    "flat",
-                    "first-label-bold",
-                  ]
-
-                  direction: up;
-                  halign: center;
-                  icon-name: "cine-audio-symbolic";
-                  tooltip-text: _("Audio");
-
-                  menu-model: menu audio_tracks_menu {};
-                }
-
                 MenuButton video_tracks_menu_btn {
                   styles [
                     "circular",
@@ -311,7 +281,40 @@ template $CineWindow: Adw.ApplicationWindow {
                   opacity: 0;
                 }
 
+                MenuButton audio_tracks_menu_btn {
+                  styles [
+                    "circular",
+                    "flat",
+                    "first-label-bold",
+                  ]
+
+                  direction: up;
+                  valign: end;
+                  halign: center;
+                  icon-name: "cine-audio-symbolic";
+                  tooltip-text: _("Audio");
+
+                  menu-model: menu audio_tracks_menu {};
+                }
+
+                MenuButton subtitles_menu_btn {
+                  styles [
+                    "circular",
+                    "flat",
+                    "first-label-bold",
+                  ]
+
+                  direction: up;
+                  valign: end;
+                  halign: center;
+                  icon-name: "cine-subtitles-symbolic";
+                  tooltip-text: _("Subtitles");
+
+                  menu-model: menu subtitles_menu {};
+                }
+
                 ToggleButton shuffle_toggle_btn {
+                  visible: false;
                   styles [
                     "circular",
                     "flat",
@@ -325,6 +328,7 @@ template $CineWindow: Adw.ApplicationWindow {
                 }
 
                 ToggleButton ab_loop_btn {
+                  visible: false;
                   styles [
                     "circular",
                     "flat",
@@ -337,6 +341,7 @@ template $CineWindow: Adw.ApplicationWindow {
                 }
 
                 ToggleButton loop_btn {
+                  visible: false;
                   styles [
                     "circular",
                     "flat",
@@ -361,9 +366,12 @@ template $CineWindow: Adw.ApplicationWindow {
                   action-name: "win.open-playlist-dialog";
                 }
 
-                $OptionsMenuButton options_menu_btn {}
+                $OptionsMenuButton options_menu_btn {
+                  visible: false;
+                }
 
                 Button fullscreen_btn {
+                  visible: false;
                   styles [
                     "circular",
                     "flat",
@@ -446,7 +454,7 @@ template $CineWindow: Adw.ApplicationWindow {
         [overlay]
         Adw.StatusPage start_page {
           margin-top: 48;
-          icon-name: "io.github.diegopvlk.Cine";
+          icon-name: "local.ericb.CineMo";
           title: _("Cine");
           description: _("Drag and drop files here");
 

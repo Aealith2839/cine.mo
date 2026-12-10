@@ -1,8 +1,8 @@
 [Desktop Entry]
-Name=Cine
+Name=cine.mo
 Comment=Play your videos
 Exec=cine --new-window %U
-Icon=io.github.diegopvlk.Cine
+Icon=local.ericb.CineMo
 Terminal=false
 Type=Application
 Categories=AudioVideo;Video;Player;GNOME;GTK;

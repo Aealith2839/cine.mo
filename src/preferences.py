@@ -27,7 +27,7 @@ from gi.repository import Adw, Gdk, Gio, Gtk
 from .utils import CONFIG_DIR, display, has_host_permission, is_flatpak
 
 logger = logging.getLogger(__name__)
-settings = Gio.Settings.new("io.github.diegopvlk.Cine")
+settings = Gio.Settings.new("local.ericb.CineMo")
 
 
 def get_init_mpv_settings():

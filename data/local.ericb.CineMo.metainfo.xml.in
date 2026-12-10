@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>local.ericb.CineMo</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <translation type="gettext">cine</translation>
+  <launchable type="desktop-id">local.ericb.CineMo.desktop</launchable>
+  <content_rating type="oars-1.1" />
+
+  <url type="homepage">https://github.com/diegopvlk/Cine</url>
+
+  <developer id="local.ericb">
+    <name translate="no">Eric B.</name>
+  </developer>
+
+  <name translate="no">cine.mo</name>
+  <summary>Play your videos</summary>
+  <description>
+    <p>Cine combines a clean interface with a high-performance engine to deliver a seamless viewing experience.</p>
+		<ul>
+			<li>Simple Design: A refined, distraction-free interface</li>
+      <li>MPV-Based: Leverages the robust power of MPV for great playback and format support</li>
+      <li>Audio and Subtitles: Control track selection and synchronization for both</li>
+      <li>Video Controls: Easily adjust brightness, contrast, zoom, aspect ratio, etc.</li>
+		</ul>
+  </description>
+
+  <branding>
+    <color type="primary" scheme_preference="light">#C7E7EC</color>
+    <color type="primary" scheme_preference="dark">#283C54</color>
+  </branding>
+
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/diegopvlk/Cine/eedf30ef798707f391df7904af124def524da8c4/screenshots/video.png</image>
+      <caption>Video Playing</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/diegopvlk/Cine/eedf30ef798707f391df7904af124def524da8c4/screenshots/options.png</image>
+      <caption>Video Options</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/diegopvlk/Cine/da6be9875623b347fe72bdbb4a7bedc898808409/screenshots/preferences.png</image>
+      <caption>Preferences</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/diegopvlk/Cine/da6be9875623b347fe72bdbb4a7bedc898808409/screenshots/window.png</image>
+      <caption>Main Window</caption>
+    </screenshot>
+  </screenshots>
+
+  <categories>
+    <category>AudioVideo</category>
+    <category>Audio</category>
+    <category>Video</category>
+    <category>Player</category>
+  </categories>
+
+  <recommends>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <control>touch</control>
+  </recommends>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+
+  <releases>
+    <release version="0.1.0" date="2026-12-10"/>
+  </releases>
+
+</component>
