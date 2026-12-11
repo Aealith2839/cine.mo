@@ -17,6 +17,7 @@ WINDOW_SIZE = 370
 # While empty, the two rows pointing to it are greyed out.
 FORK_URL = ""
 UPSTREAM_URL = "https://github.com/diegopvlk/Cine"
+LICENSE_URL = "https://www.gnu.org/licenses/gpl-3.0.html"
 
 
 class AboutWindow(Adw.Window):
@@ -100,6 +101,18 @@ class AboutWindow(Adw.Window):
             )
             label.add_css_class(css)
             box.append(label)
+
+        legal = Gtk.Label(
+            label="© Diego Povliuk, Eric B. · "
+            f'<a href="{LICENSE_URL}">GPL-3.0</a> · ' + _("no warranty"),
+            use_markup=True,
+            wrap=True,
+            justify=Gtk.Justification.CENTER,
+            margin_top=14,
+        )
+        legal.add_css_class("caption")
+        legal.add_css_class("dim-label")
+        box.append(legal)
 
         issues_url = f"{FORK_URL}/issues" if FORK_URL else ""
         rows = [

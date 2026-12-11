@@ -962,3 +962,6 @@ msgstr "limité par l’écran"
 
 msgid "Repository not published yet"
 msgstr "Dépôt pas encore publié"
+
+msgid "no warranty"
+msgstr "sans garantie"
