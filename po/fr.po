@@ -855,8 +855,8 @@ msgid "Keyboard Shortcuts"
 msgstr "Raccourcis clavier"
 
 #: src/window.blp:133
-msgid "About cine.mo"
-msgstr "À propos de cine.mo"
+msgid "About Cine.mo"
+msgstr "À propos de Cine.mo"
 
 #: src/window.blp:137
 msgid "Clear Session and Stop"

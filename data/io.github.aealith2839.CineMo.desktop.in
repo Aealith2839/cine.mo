@@ -1,5 +1,5 @@
 [Desktop Entry]
-Name=cine.mo
+Name=Cine.mo
 Comment=Play your videos
 Exec=cine --new-window %U
 Icon=io.github.aealith2839.CineMo

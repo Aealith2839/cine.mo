@@ -1,4 +1,4 @@
-# cine.mo (Cine Minus One)
+# Cine.mo (Cine Minus One)
 
 A fork of [Cine](https://github.com/diegopvlk/Cine) 1.9.3 by Diego Povliuk, modified by Eric B. (December 2026).
 Licensed under GPL-3.0-or-later, like the original. No warranty.

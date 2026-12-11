@@ -136,7 +136,7 @@ class CineWindow(Adw.ApplicationWindow):
             # terminal=True,
             # log_handler=print,
             loglevel="info",
-            audio_client_name=_("Cine"),
+            audio_client_name="Cine.mo",
             screenshot_directory=SCREENSHOT_DIR,
             screenshot_template="cine_%n",
             config=True,
@@ -2314,7 +2314,7 @@ class CineWindow(Adw.ApplicationWindow):
             if is_idle:
                 self._error_count = 0
                 self.revealer_ui.set_reveal_child(True)
-                self.set_title(_("Cine"))
+                self.set_title("Cine.mo")
                 self._hide_icon_indicator = True
                 if isinstance(self._visible_dialog, Playlist):
                     self._visible_dialog.close()

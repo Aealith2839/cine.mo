@@ -8,7 +8,7 @@ from gettext import gettext as _
 
 from gi.repository import Adw, Gtk
 
-APP_NAME = "cine.mo"
+APP_NAME = "Cine.mo"
 AUTHOR = "Eric B."
 APP_ICON = "io.github.aealith2839.CineMo"
 WINDOW_SIZE = 370

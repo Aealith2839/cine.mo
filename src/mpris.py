@@ -144,7 +144,7 @@ class MPRIS:
 
         self._emit_props_changed(
             {
-                "Identity": GLib.Variant("s", "cine.mo"),
+                "Identity": GLib.Variant("s", "Cine.mo"),
                 "DesktopEntry": GLib.Variant("s", APP_ID),
             },
         )
@@ -362,7 +362,7 @@ class MPRIS:
 
             elif interface == "org.mpris.MediaPlayer2":
                 if prop == "Identity":
-                    return GLib.Variant("s", "cine.mo")
+                    return GLib.Variant("s", "Cine.mo")
                 elif prop == "DesktopEntry":
                     return GLib.Variant("s", APP_ID)
                 elif prop in ["CanQuit", "CanRaise"]:

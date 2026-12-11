@@ -146,7 +146,7 @@ class CineApplication(Adw.Application):
             if options.contains("new-window"):
                 return -1
 
-            print("Cine is running, to open a new window, run with --new-window.")
+            print("Cine.mo is running, to open a new window, run with --new-window.")
             return 0
 
         return -1
