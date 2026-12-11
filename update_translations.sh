@@ -1,6 +1,6 @@
 #!/bin/bash
-OUTPUT="po/local.ericb.CineMo.pot"
-PACKAGE_NAME="local.ericb.CineMo"
+OUTPUT="po/io.github.aealith2839.CineMo.pot"
+PACKAGE_NAME="io.github.aealith2839.CineMo"
 ENCODING="UTF-8"
 LANGUAGE_BLP="--language=JavaScript"
 LINGUAS_FILE="po/LINGUAS"

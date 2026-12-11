@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist gettext-domain="cine">
-	<enum id="local.ericb.CineMo.LoopState">
+	<enum id="io.github.aealith2839.CineMo.LoopState">
 		<value nick="off" value="0" />
 		<value nick="playlist" value="1" />
 		<value nick="file" value="2" />
 	</enum>
-	<schema id="local.ericb.CineMo" path="/local/ericb/CineMo/">
+	<schema id="io.github.aealith2839.CineMo" path="/io/github/aealith2839/CineMo/">
 		<key name="open-new-windows" type="b">
 			<default>true</default>
 		</key>
@@ -63,7 +63,7 @@
 		<key name="right-click" type="i">
 			<default>0</default>
 		</key>
-		<key name="loop-state" enum="local.ericb.CineMo.LoopState">
+		<key name="loop-state" enum="io.github.aealith2839.CineMo.LoopState">
 			<default>'off'</default>
 		</key>
 		<key name="auto-window-resize" type="b">

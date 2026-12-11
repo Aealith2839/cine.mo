@@ -1,5 +1,5 @@
 {
-    "id": "local.ericb.CineMo",
+    "id": "io.github.aealith2839.CineMo",
     "runtime": "org.gnome.Platform",
     "runtime-version": "51",
     "sdk": "org.gnome.Sdk",

@@ -27,7 +27,7 @@ from .utils import idle_add_once
 
 logger = logging.getLogger(__name__)
 
-APP_ID = "local.ericb.CineMo"
+APP_ID = "io.github.aealith2839.CineMo"
 MEDIAPLAYER2_PLAYER = "org.mpris.MediaPlayer2.Player"
 
 # some gnome extensions can spam properties which can cause frame drops

@@ -10,12 +10,10 @@ from gi.repository import Adw, Gtk
 
 APP_NAME = "cine.mo"
 AUTHOR = "Eric B."
-APP_ICON = "local.ericb.CineMo"
+APP_ICON = "io.github.aealith2839.CineMo"
 WINDOW_SIZE = 370
 
-# Set this once the fork is on GitHub, e.g. "https://github.com/<user>/cine.mo".
-# While empty, the two rows pointing to it are greyed out.
-FORK_URL = ""
+FORK_URL = "https://github.com/aealith2839/cine.mo"
 UPSTREAM_URL = "https://github.com/diegopvlk/Cine"
 LICENSE_URL = "https://www.gnu.org/licenses/gpl-3.0.html"
 

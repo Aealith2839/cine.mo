@@ -12,7 +12,7 @@ flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/fl
 git submodule update --init
 
 flatpak-builder --user --install --force-clean --install-deps-from=flathub \
-    build-aux/flatpak/_build build-aux/flatpak/local.ericb.CineMo.json
+    build-aux/flatpak/_build build-aux/flatpak/io.github.aealith2839.CineMo.json
 
 echo
-echo "Installed. Run with: flatpak run local.ericb.CineMo"
+echo "Installed. Run with: flatpak run io.github.aealith2839.CineMo"

@@ -48,7 +48,7 @@ logger = logging.getLogger(__name__)
 os.environ["GSK_RENDERER"] = "gl"
 
 # Set the icon shown in gnome sound settings
-os.environ["PIPEWIRE_PROPS"] = '{application.icon-name="local.ericb.CineMo"}'
+os.environ["PIPEWIRE_PROPS"] = '{application.icon-name="io.github.aealith2839.CineMo"}'
 
 
 class CineApplication(Adw.Application):
@@ -56,7 +56,7 @@ class CineApplication(Adw.Application):
 
     def __init__(self):
         super().__init__(
-            application_id="local.ericb.CineMo",
+            application_id="io.github.aealith2839.CineMo",
             flags=Gio.ApplicationFlags.HANDLES_OPEN,
             resource_base_path="/io/github/diegopvlk/Cine",
         )

@@ -2,7 +2,7 @@
 Name=cine.mo
 Comment=Play your videos
 Exec=cine --new-window %U
-Icon=local.ericb.CineMo
+Icon=io.github.aealith2839.CineMo
 Terminal=false
 Type=Application
 Categories=AudioVideo;Video;Player;GNOME;GTK;

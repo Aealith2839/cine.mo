@@ -13,6 +13,6 @@ Licensed under GPL-3.0-or-later, like the original. No warranty.
 ## Build on Debian 13 (Flatpak)
 
     ./build-debian.sh
-    flatpak run local.ericb.CineMo
+    flatpak run io.github.aealith2839.CineMo
 
 Debian 13 ships libadwaita 1.7; this code needs 1.8 or later, hence Flatpak.

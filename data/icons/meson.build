@@ -1,4 +1,4 @@
-application_id = 'local.ericb.CineMo'
+application_id = 'io.github.aealith2839.CineMo'
 
 scalable_dir = 'hicolor' / 'scalable' / 'apps'
 install_data(

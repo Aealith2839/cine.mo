@@ -1,6 +1,6 @@
 desktop_file = i18n.merge_file(
-        input: 'local.ericb.CineMo.desktop.in',
-       output: 'local.ericb.CineMo.desktop',
+        input: 'io.github.aealith2839.CineMo.desktop.in',
+       output: 'io.github.aealith2839.CineMo.desktop',
          type: 'desktop',
        po_dir: '../po',
       install: true,
@@ -13,8 +13,8 @@ if desktop_utils.found()
 endif
 
 appstream_file = i18n.merge_file(
-        input: 'local.ericb.CineMo.metainfo.xml.in',
-       output: 'local.ericb.CineMo.metainfo.xml',
+        input: 'io.github.aealith2839.CineMo.metainfo.xml.in',
+       output: 'io.github.aealith2839.CineMo.metainfo.xml',
        po_dir: '../po',
       install: true,
   install_dir: get_option('datadir') / 'metainfo'
@@ -24,7 +24,7 @@ appstreamcli = find_program('appstreamcli', required: false, disabler: true)
 test('Validate appstream file', appstreamcli,
      args: ['validate', '--no-net', '--explain', appstream_file])
 
-install_data('local.ericb.CineMo.gschema.xml',
+install_data('io.github.aealith2839.CineMo.gschema.xml',
   install_dir: get_option('datadir') / 'glib-2.0' / 'schemas'
 )
 
@@ -37,8 +37,8 @@ test('Validate schema file',
 service_conf = configuration_data()
 service_conf.set('bindir', get_option('prefix') / get_option('bindir'))
 configure_file(
-  input: 'local.ericb.CineMo.service.in',
-  output: 'local.ericb.CineMo.service',
+  input: 'io.github.aealith2839.CineMo.service.in',
+  output: 'io.github.aealith2839.CineMo.service',
   configuration: service_conf,
   install_dir: get_option('datadir') / 'dbus-1' / 'services'
 )
