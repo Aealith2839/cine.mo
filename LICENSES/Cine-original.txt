@@ -1,0 +1,34 @@
+Original project notice
+=======================
+
+This repository is a fork of Cine, a video player by Diego Povliuk.
+
+  Project : https://github.com/diegopvlk/Cine
+  Base    : Cine 1.9.3 (commit c64f7bf, 4 December 2026)
+  Licence : GPL-3.0-or-later (full text in the LICENSE file)
+
+The notice carried by the original source files is preserved below, as found
+in src/window.py of Cine 1.9.3. Files that Cine.mo has not replaced still carry
+it, and files modified by Cine.mo keep it.
+
+----------------------------------------------------------------------------
+
+# window.py
+#
+# Copyright 2025 Diego Povliuk
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+

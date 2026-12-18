@@ -1,0 +1,16 @@
+Cine.mo application icon
+========================
+
+Files:
+  data/icons/hicolor/scalable/apps/io.github.aealith2839.CineMo.svg
+  data/icons/hicolor/symbolic/apps/io.github.aealith2839.CineMo-symbolic.svg
+
+Author: Aealith2839
+
+To the extent possible under law, the author has dedicated these files to the
+public domain under the Creative Commons CC0 1.0 Universal dedication.
+
+  https://creativecommons.org/publicdomain/zero/1.0/
+
+This applies to the icon only. The rest of the project is distributed under
+GPL-3.0-or-later (see LICENSE).
