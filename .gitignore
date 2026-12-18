@@ -10,3 +10,5 @@ repo
 io.github.diegopvlk.Cine.flatpakbuild-aux/flatpak/_build/
 .flatpak-builder/
 __pycache__/
+build-aux/flatpak/_repo/
+*.flatpak
