@@ -1,13 +1,12 @@
 #!/bin/sh
-# Build a single-file bundle, Cine.mo-<version>.flatpak, that can be shared
-# and installed with:  flatpak install --user Cine.mo-<version>.flatpak
+# Build a single-file bundle, Cine.mo.flatpak, that can be shared
+# and installed with:  flatpak install --user Cine.mo.flatpak
 # The GNOME 51 runtime is fetched from Flathub when the bundle is installed.
 set -eu
 cd "$(dirname "$0")"
 
 APP=io.github.aealith2839.CineMo
-VERSION=$(sed -n "s/^ *version: '\([0-9][0-9.]*\)'.*/\1/p" meson.build | head -1)
-OUT="Cine.mo-$VERSION.flatpak"
+OUT="Cine.mo.flatpak"
 
 for tool in flatpak flatpak-builder git; do
     command -v "$tool" >/dev/null || { echo "Missing: $tool (sudo apt install flatpak flatpak-builder git)"; exit 1; }

@@ -1,20 +1,12 @@
-<p align="center">
-  <img src="data/icons/hicolor/scalable/apps/io.github.aealith2839.CineMo.svg" width="128" alt="Cine.mo icon">
-</p>
+<img src="data/icons/hicolor/scalable/apps/io.github.aealith2839.CineMo.svg" width="96" alt="Cine.mo icon">
 
-<h1 align="center">cine.mo</h1>
-
----
+# cine.mo
 
 Cine.mo, a.k.a. Cine Minus One, is a lighter fork of [Cine](https://github.com/diegopvlk/Cine), the powerful yet beautiful video player by Diego Povliuk.
 
 ## Screenshots
 
-<p align="center">
-  <img src="screenshots/cine-mo-welcome.png" height="300" alt="Welcome window">
-  &nbsp;&nbsp;
-  <img src="screenshots/cine-mo-player.png" height="300" alt="Video player with the lighter control bar">
-</p>
+<img src="screenshots/cine-mo-overview.png" width="100%" alt="Welcome window and video player with the lighter control bar">
 
 ## What changes from Cine
 
@@ -72,7 +64,7 @@ Then launch it with:
 flatpak run io.github.aealith2839.CineMo
 ```
 
-To create a single `.flatpak` file that can be shared, run `./build-bundle.sh`.
+To create a single `Cine.mo.flatpak` file that can be shared, run `./build-bundle.sh`.
 
 ## Credits and licensing
 
