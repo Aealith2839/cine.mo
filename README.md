@@ -6,7 +6,9 @@ Cine.mo, a.k.a. Cine Minus One, is a lighter fork of [Cine](https://github.com/d
 
 ## Screenshots
 
-<img src="screenshots/cine-mo-overview.png" width="100%" alt="Welcome window and video player with the lighter control bar">
+<img src="screenshots/cine-mo-player.png" width="100%" alt="Cine.mo video player with the lighter control bar">
+
+<sub>Video: *Sprite Fright* © Blender Foundation | studio.blender.org (CC BY 4.0)</sub>
 
 ## What changes from Cine
 
