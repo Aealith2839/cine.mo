@@ -320,10 +320,11 @@ class CineWindow(Adw.ApplicationWindow):
         self.app.set_accels_for_action("win.custom-shortcuts", ["<primary>question"])
         self.app.set_accels_for_action("app.shortcuts", [])
 
-        # Window size 1:1 and 1:2 of the video. "ampersand" and "eacute" are the
-        # unshifted 1 and 2 keys of AZERTY keyboards.
+        # Window size 1:1, 1:2 and 1:3 of the video. "ampersand", "eacute" and
+        # "quotedbl" are the unshifted 1, 2 and 3 keys of AZERTY keyboards.
         self._create_action("video-size-full", lambda *a: self._resize_to_video(1))
         self._create_action("video-size-half", lambda *a: self._resize_to_video(2))
+        self._create_action("video-size-third", lambda *a: self._resize_to_video(3))
         self.app.set_accels_for_action(
             "win.video-size-full",
             ["<primary>1", "<primary>KP_1", "<primary>ampersand"],
@@ -331,6 +332,10 @@ class CineWindow(Adw.ApplicationWindow):
         self.app.set_accels_for_action(
             "win.video-size-half",
             ["<primary>2", "<primary>KP_2", "<primary>eacute"],
+        )
+        self.app.set_accels_for_action(
+            "win.video-size-third",
+            ["<primary>3", "<primary>KP_3", "<primary>quotedbl"],
         )
 
         self._create_action("play-pause", self._cycle_pause)
@@ -582,7 +587,8 @@ class CineWindow(Adw.ApplicationWindow):
 
     def _resize_to_video(self, divisor: int):
         """Size the window to the video: one video pixel per screen pixel
-        (divisor 1) or half of that (divisor 2), limited to the screen."""
+        (divisor 1), half of that (divisor 2) or a third (divisor 3), limited to
+        the screen."""
         try:
             if self.mpv.idle_active:
                 return

@@ -957,6 +957,9 @@ msgstr "Taille de la vidéo 1:1"
 msgid "Video Size 1:2"
 msgstr "Taille de la vidéo 1:2"
 
+msgid "Video Size 1:3"
+msgstr "Taille de la vidéo 1:3"
+
 msgid "limited by screen size"
 msgstr "limité par l’écran"
 

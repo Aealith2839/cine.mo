@@ -14,12 +14,12 @@ Cine.mo, a.k.a. Cine Minus One, is a lighter fork of [Cine](https://github.com/d
 
 - Control bar: audio and subtitles moved to the right; volume, loop, shuffle, options and fullscreen buttons hidden
 - Smaller welcome window, GNOME dark grey, accent colour
-- New shortcuts: `Ctrl+1` / `Ctrl+2` (window at 1:1 and 1:2 of the video size)
+- New shortcuts: `Ctrl+1` / `Ctrl+2` / `Ctrl+3` (window at 1:1, 1:2 and 1:3 of the video size)
 - New About and Details windows
 
 ## Project status
 
-Version 0.1.0 is obviously an early release. It is based on the current version of Cine (1.9.3). It is quite stable (thanks to the original project) but might evolve.
+Version 0.1.x is obviously an early release. It is based on the current version of Cine (1.9.3). It is quite stable (thanks to the original project) but might evolve.
 
 ## Features
 
