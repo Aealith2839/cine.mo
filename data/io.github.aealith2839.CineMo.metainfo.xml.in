@@ -60,6 +60,11 @@
   </requires>
 
   <releases>
+    <release version="0.1.2" date="2026-12-20">
+      <description>
+        <p>Translations are now included in the Flatpak bundle, so the interface follows the system language again.</p>
+      </description>
+    </release>
     <release version="0.1.1" date="2026-12-19">
       <description>
         <p>Small update.</p>
